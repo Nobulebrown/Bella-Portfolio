@@ -2,6 +2,50 @@
 
 import { useEffect, useState } from "react";
 
+
+type Theme = "dark" | "light";
+
+function applyTheme(next: Theme) {
+  document.documentElement.dataset.theme = next;
+  document.documentElement.style.colorScheme = next;
+}
+
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<Theme>("dark");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("theme");
+    const prefersLight =
+      window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+    const initial: Theme =
+      saved === "light" || saved === "dark" ? saved : prefersLight ? "light" : "dark";
+    setTheme(initial);
+    applyTheme(initial);
+  }, []);
+
+  function handleToggle() {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    applyTheme(next);
+    window.localStorage.setItem("theme", next);
+  }
+
+  const isDark = theme === "dark";
+
+  return (
+    <button
+      type="button"
+      onClick={handleToggle}
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-pressed={!isDark}
+      className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-card)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] transition-colors duration-300 hover:border-[#3b82f6]/60 hover:text-[#3b82f6]"
+    >
+      <span aria-hidden="true">{isDark ? "☀" : "☾"}</span>
+      <span>{isDark ? "Light" : "Dark"}</span>
+    </button>
+  );
+}
+
 /** Global behaviours: scroll reveal, progress bar, active nav, parallax, cursor glow, card tilt, magnetic buttons. */
 export function MotionEffects() {
   useEffect(() => {

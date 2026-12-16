@@ -396,3 +396,72 @@ html { scroll-behavior: smooth; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1 !important; }
 }
+
+:root,
+:root[data-theme="dark"] {
+  --bg-page: #101b2d;
+  --bg-surface: #16243a;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --bg-card-hover: rgba(255, 255, 255, 0.07);
+  --bg-preview: #0c1524;
+  --bg-nav: rgba(16, 27, 45, 0.8);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.85);
+  --text-muted: rgba(255, 255, 255, 0.65);
+  --text-subtle: rgba(255, 255, 255, 0.45);
+  --border-subtle: rgba(255, 255, 255, 0.1);
+  --accent-blue-soft: #7fb0ff;
+  --accent-gold: #d6b36a;
+  --accent-gold-soft: #e6c98a;
+  --accent-gold-bg: rgba(214, 179, 106, 0.1);
+  --accent-gold-border: rgba(214, 179, 106, 0.3);
+  --cover-opacity: 0.4;
+}
+
+:root[data-theme="light"] {
+  --bg-page: #f4f7fb;
+  --bg-surface: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #eef3fa;
+  --bg-preview: #e3ebf5;
+  --bg-nav: rgba(244, 247, 251, 0.9);
+  --text-primary: #101b2d;
+  --text-secondary: #1e293b;
+  --text-muted: #475569;
+  --text-subtle: #64748b;
+  --border-subtle: rgba(16, 27, 45, 0.14);
+  --accent-blue-soft: #1d4ed8;
+  --accent-gold: #8a6414;
+  --accent-gold-soft: #74520e;
+  --accent-gold-bg: rgba(180, 134, 34, 0.12);
+  --accent-gold-border: rgba(138, 100, 20, 0.35);
+  --cover-opacity: 0.72;
+}
+
+/* Fix gradient heading so no letters disappear on light backgrounds */
+:root[data-theme="light"] .gradient-text {
+  background-image: linear-gradient(120deg, #101b2d 0%, #1d4ed8 65%, #8a6414 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Darken gold accents & badges in light mode for readable contrast */
+:root[data-theme="light"] .text-\[\#d6b36a\],
+:root[data-theme="light"] .text-\[\#d6b36a\]\/90 {
+  color: var(--accent-gold);
+}
+
+:root[data-theme="light"] .bg-\[\#d6b36a\]\/10 {
+  background-color: var(--accent-gold-bg);
+}
+
+:root[data-theme="light"] .border-\[\#d6b36a\]\/30,
+:root[data-theme="light"] .border-\[\#d6b36a\]\/25 {
+  border-color: var(--accent-gold-border);
+}
+
+/* Keep cover photo rich in light mode */
+:root[data-theme="light"] .animate-cover-drift {
+  opacity: var(--cover-opacity);
+}
